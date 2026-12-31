@@ -25,12 +25,14 @@ a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-und
 .five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:48px 3.34cqw;margin-top:56px}.five>div{display:grid;gap:24px;align-content:start}.five svg{max-width:220px}
 .rings{box-shadow:0 0 0 30px var(--paper),0 0 0 31px var(--ink),0 0 0 60px var(--paper),0 0 0 61px var(--ink)}
 .pen{display:block;width:100%;box-sizing:border-box;margin:0;padding:8px 0;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:none;color:var(--ink);font:inherit;resize:none}
-.pen:focus{outline:none;box-shadow:0 1px 0 var(--live);border-color:var(--live)}.seat{transition:r .35s cubic-bezier(.2,.8,.2,1)}
+.pen:focus{outline:none;box-shadow:0 1px 0 var(--live);border-color:var(--live)}.seat{transition:r .35s cubic-bezier(.2,.8,.2,1)}.wait{animation:wait 1s ease-in-out infinite alternate}@keyframes wait{to{opacity:.25}}
+.bloom{position:absolute;z-index:1;display:grid;align-content:center;justify-items:center;aspect-ratio:1/1;box-sizing:border-box;margin:0;padding:12%;border:0;border-radius:50%;background:var(--live);color:var(--paper);font-family:inherit;line-height:1.28;letter-spacing:-.02em;text-align:center;overflow-wrap:anywhere;text-wrap:balance;cursor:pointer;transform:translate(-50%,-50%) scale(.06);visibility:hidden}
+.bloom>span{max-width:100%;opacity:0}.shown,.down{transition:left .8s cubic-bezier(.5,0,.2,1),top .8s cubic-bezier(.5,0,.2,1),transform .8s cubic-bezier(.5,0,.2,1),visibility 0s}.shown{visibility:visible;transform:translate(-50%,-50%)}.shown>span{opacity:1;transition:opacity .4s .6s}.down{visibility:hidden;transition-delay:0s,0s,0s,.8s}.down>span{transition:opacity .2s}
 .quiet{text-decoration:none}.quiet:hover{text-decoration:underline;text-decoration-thickness:1px}
 .one{text-decoration:none;transition:background-color .4s}.one:hover{background-color:var(--live)!important}
 .names text,.ico{animation:in .5s ease-out}@keyframes in{from{opacity:0}}
 .turn{animation:turn 180s linear infinite}.up{animation:turn 180s linear infinite reverse}.child .turn,.child .up{animation-duration:140s}@keyframes turn{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.names text,.ico,.turn,.up{animation:none}.seat{transition:none}}
+@media (prefers-reduced-motion:reduce){.names text,.ico,.turn,.up{animation:none}.seat,.shown,.down,.shown>span,.down>span{transition:none}.wait{animation:none}}
 .slim{display:none}.key{display:none;width:10px;height:10px;border-radius:50%;box-sizing:border-box}
 button:focus-visible,a:focus-visible{outline:2px solid var(--live);outline-offset:4px}
 @container (max-width:1180px){.note{min-height:72px!important}.legend{margin-top:12px!important}}
@@ -38,7 +40,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--live);outline-offse
 .papers th,.papers td{padding-right:12px!important}.papers tr:first-child th{width:47%!important}.papers tr:first-child td{width:31%!important}
 .split{grid-template-columns:minmax(0,1fr);row-gap:32px}
 .hero{grid-template-areas:"exits" "say" "disc" "list";grid-template-rows:none}
-.field{padding-top:0}.exits{grid-area:exits;justify-self:start}.exits a{margin:0 24px 0 0}
+.field{padding-top:0}.exits{grid-area:exits;justify-self:start}.exits{display:flex;flex-wrap:wrap;gap:4px 24px}.exits a{margin:0;white-space:nowrap}.exits a[href^="mail"]{order:1}
 .pick{padding:4px 0}.four{grid-template-columns:repeat(2,minmax(0,1fr))}
 .five{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:40px}.five>div{grid-template-columns:112px minmax(0,1fr);gap:24px}
 .wide{display:none!important}.slim{display:block}.key{display:block;position:absolute;left:0;top:7px}.places p{position:relative;padding-left:20px!important}.places{grid-template-columns:minmax(0,1fr)!important}
@@ -52,7 +54,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--live);outline-offse
 <main style="max-width: 1600px; margin: 0 auto; padding: clamp(24px, 3.05cqw, 44px) clamp(20px, 3.34cqw, 56px); box-sizing: border-box">
 
 <section class="split hero">
-<nav class="say exits" aria-label="Links"><a class="quiet" href="https://www.linkedin.com/in/pham-van-hien-86892aa0">LinkedIn</a><a class="quiet" href="https://github.com/hatsac1512">GitHub</a><a href="cv.html">Detailed CV</a></nav>
+<nav class="say exits" aria-label="Links"><a class="quiet" href="https://www.linkedin.com/in/pham-van-hien-86892aa0">LinkedIn</a><a class="quiet" href="mailto:hatsac1512@gmail.com">hatsac1512@gmail.com</a><a href="cv.html">Detailed CV</a></nav>
 <div style="grid-area: say">
 <h1 class="say" style="max-width: 11.8em">Pham Van Hien takes public health projects from plan to proof.</h1>
 <p style="margin: 16px 0 0; max-width: 440px; color: var(--soft); text-wrap: pretty">Twelve years of monitoring, evaluation and data with WHO and Viet Nam’s Ministry of Health.</p>
@@ -172,14 +174,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--live);outline-offse
 <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 32px">
 <div><h2 class="say" style="max-width: 11.8em">Based in Hanoi. Available now, remote or relocation.</h2>
 <p style="margin: 16px 0 0; color: var(--soft)">Vietnamese, English, basic Chinese.</p></div>
-<p class="say"><a class="quiet" href="mailto:hatsac1512@gmail.com">Email</a><br><a class="quiet" href="https://www.linkedin.com/in/pham-van-hien-86892aa0">LinkedIn</a><br><a class="quiet" href="https://github.com/hatsac1512">GitHub</a></p>
+<p class="say"><a class="quiet" href="mailto:hatsac1512@gmail.com">hatsac1512@gmail.com</a><br><a class="quiet" href="https://www.linkedin.com/in/pham-van-hien-86892aa0">LinkedIn</a></p>
 </div>
 <a class="one" href="cv.html" style="justify-self: center; display: grid; place-items: center; width: min(100%, max(480px, 100vh - 144px)); aspect-ratio: 1 / 1; border-radius: 50%; background-color: var(--ink); color: var(--paper)"><span class="say" style="max-width: 7em; text-align: center">Click to see detailed CV</span></a>
 </section>
 <section id="guestbook" class="split" style="padding-top: clamp(96px, 13cqw, 200px)">
 <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 32px">
 <div><h2 class="say">Thank you for looking.<br>Leave a note,<br>it becomes a dot.</h2>
-<p aria-live="polite" style="margin: 16px 0 0; max-width: 440px; min-height: 48px; overflow-wrap: anywhere"><span data-text="said"></span> <span style="color: var(--soft)" data-text="by"></span></p></div>
+<p aria-live="polite" style="margin: 16px 0 0; max-width: 440px; min-height: 48px; overflow-wrap: anywhere" data-text="tell"></p></div>
 <div style="display: flex; flex-direction: column; gap: 20px; max-width: 440px">
 <label style="color: var(--soft)">Name, if you like<input class="pen" type="text" maxlength="40" autocomplete="off" data-value="name" data-on="change:setName"></label>
 <label style="color: var(--soft)">Note. Public, so no personal or health data.<textarea class="pen" rows="3" maxlength="300" data-value="text" data-on="change:setText"></textarea></label>
@@ -187,9 +189,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--live);outline-offse
 <button type="button" class="say" style="align-self: flex-start; border: 0; background: none; text-align: left; cursor: pointer; color: #747B81" data-on="click:post" data-set="[[&quot;style&quot;,&quot;align-self: flex-start; border: 0; background: none; text-align: left; cursor: pointer; color: {go}&quot;]]">Post note</button>
 </div>
 </div>
-<div style="position: relative; width: min(100%, max(480px, 100vh - 144px)); margin: 0 auto">
-<svg viewBox="-500 -500 1000 1000" role="img" aria-label="0 notes" style="display: block; width: 100%; height: auto; overflow: visible" data-set="[[&quot;aria-label&quot;,&quot;{tally}&quot;]]"><path d="M0.0 0.0h.01M0.0 -59.5h.01M51.5 -29.8h.01M51.5 29.7h.01M0.0 59.5h.01M-51.5 29.8h.01M-51.5 -29.8h.01M0.0 -119.0h.01M64.3 -100.1h.01M108.2 -49.4h.01M117.8 16.9h.01M89.9 77.9h.01M33.5 114.2h.01M-33.5 114.2h.01M-89.9 77.9h.01M-117.8 16.9h.01M-108.2 -49.4h.01M-64.3 -100.1h.01M0.0 -178.5h.01M64.5 -166.4h.01M120.3 -131.9h.01M159.8 -79.6h.01M177.7 -16.5h.01M171.7 48.8h.01M142.4 107.6h.01M94.0 151.8h.01M32.8 175.5h.01M-32.8 175.5h.01M-94.0 151.8h.01M-142.4 107.6h.01M-171.7 48.8h.01M-177.7 -16.5h.01M-159.8 -79.6h.01M-120.3 -131.9h.01M-64.5 -166.4h.01M0.0 -238.0h.01M64.2 -229.2h.01M123.7 -203.4h.01M173.9 -162.4h.01M211.3 -109.5h.01M233.0 -48.4h.01M237.4 16.2h.01M224.3 79.7h.01M194.4 137.2h.01M150.2 184.6h.01M94.8 218.3h.01M32.4 235.8h.01M-32.4 235.8h.01M-94.8 218.3h.01M-150.2 184.6h.01M-194.4 137.2h.01M-224.3 79.7h.01M-237.4 16.2h.01M-233.0 -48.4h.01M-211.3 -109.5h.01M-173.9 -162.4h.01M-123.7 -203.4h.01M-64.2 -229.2h.01M0.0 -297.5h.01M64.0 -290.5h.01M124.9 -270.0h.01M180.0 -236.8h.01M226.7 -192.6h.01M262.8 -139.4h.01M286.7 -79.6h.01M297.1 -16.1h.01M293.6 48.1h.01M276.4 110.1h.01M246.2 167.0h.01M204.6 216.0h.01M153.4 254.9h.01M95.0 281.9h.01M32.2 295.8h.01M-32.2 295.8h.01M-95.0 281.9h.01M-153.4 254.9h.01M-204.6 216.0h.01M-246.2 167.0h.01M-276.4 110.1h.01M-293.6 48.1h.01M-297.1 -16.1h.01M-286.7 -79.6h.01M-262.8 -139.4h.01M-226.7 -192.6h.01M-180.0 -236.8h.01M-124.9 -270.0h.01M-64.0 -290.5h.01M0.0 -357.0h.01M65.6 -350.9h.01M129.0 -332.9h.01M187.9 -303.5h.01M240.5 -263.8h.01M284.9 -215.1h.01M319.6 -159.1h.01M343.4 -97.7h.01M355.5 -32.9h.01M355.5 32.9h.01M343.4 97.7h.01M319.6 159.1h.01M284.9 215.1h.01M240.5 263.8h.01M187.9 303.5h.01M129.0 332.9h.01M65.6 350.9h.01M0.0 357.0h.01M-65.6 350.9h.01M-129.0 332.9h.01M-187.9 303.5h.01M-240.5 263.8h.01M-284.9 215.1h.01M-319.6 159.1h.01M-343.4 97.7h.01M-355.5 32.9h.01M-355.5 -32.9h.01M-343.4 -97.7h.01M-319.6 -159.1h.01M-284.9 -215.1h.01M-240.5 -263.8h.01M-187.9 -303.5h.01M-129.0 -332.9h.01M-65.6 -350.9h.01M0.0 -416.5h.01M65.2 -411.4h.01M128.7 -396.1h.01M189.1 -371.1h.01M244.8 -337.0h.01M294.5 -294.5h.01M337.0 -244.8h.01M371.1 -189.1h.01M396.1 -128.7h.01M411.4 -65.2h.01M416.5 0.0h.01M411.4 65.2h.01M396.1 128.7h.01M371.1 189.1h.01M337.0 244.8h.01M294.5 294.5h.01M244.8 337.0h.01M189.1 371.1h.01M128.7 396.1h.01M65.2 411.4h.01M0.0 416.5h.01M-65.2 411.4h.01M-128.7 396.1h.01M-189.1 371.1h.01M-244.8 337.0h.01M-294.5 294.5h.01M-337.0 244.8h.01M-371.1 189.1h.01M-396.1 128.7h.01M-411.4 65.2h.01M-416.5 0.0h.01M-411.4 -65.2h.01M-396.1 -128.7h.01M-371.1 -189.1h.01M-337.0 -244.8h.01M-294.5 -294.5h.01M-244.8 -337.0h.01M-189.1 -371.1h.01M-128.7 -396.1h.01M-65.2 -411.4h.01M0.0 -476.0h.01M64.8 -471.6h.01M128.4 -458.3h.01M189.6 -436.6h.01M247.3 -406.7h.01M300.4 -369.2h.01M347.9 -324.9h.01M388.9 -274.5h.01M422.6 -219.0h.01M448.5 -159.4h.01M466.0 -96.8h.01M474.9 -32.5h.01M474.9 32.5h.01M466.0 96.8h.01M448.5 159.4h.01M422.6 219.0h.01M388.9 274.5h.01M347.9 324.9h.01M300.4 369.2h.01M247.3 406.7h.01M189.6 436.6h.01M128.4 458.3h.01M64.8 471.6h.01M0.0 476.0h.01M-64.8 471.6h.01M-128.4 458.3h.01M-189.6 436.6h.01M-247.3 406.7h.01M-300.4 369.2h.01M-347.9 324.9h.01M-388.9 274.5h.01M-422.6 219.0h.01M-448.5 159.4h.01M-466.0 96.8h.01M-474.9 32.5h.01M-474.9 -32.5h.01M-466.0 -96.8h.01M-448.5 -159.4h.01M-422.6 -219.0h.01M-388.9 -274.5h.01M-347.9 -324.9h.01M-300.4 -369.2h.01M-247.3 -406.7h.01M-189.6 -436.6h.01M-128.4 -458.3h.01M-64.8 -471.6h.01" stroke="var(--ink)" stroke-width="48" stroke-linecap="round" fill="none"></path><path d="M0.0 0.0h.01M0.0 -59.5h.01M51.5 -29.8h.01M51.5 29.7h.01M0.0 59.5h.01M-51.5 29.8h.01M-51.5 -29.8h.01M0.0 -119.0h.01M64.3 -100.1h.01M108.2 -49.4h.01M117.8 16.9h.01M89.9 77.9h.01M33.5 114.2h.01M-33.5 114.2h.01M-89.9 77.9h.01M-117.8 16.9h.01M-108.2 -49.4h.01M-64.3 -100.1h.01M0.0 -178.5h.01M64.5 -166.4h.01M120.3 -131.9h.01M159.8 -79.6h.01M177.7 -16.5h.01M171.7 48.8h.01M142.4 107.6h.01M94.0 151.8h.01M32.8 175.5h.01M-32.8 175.5h.01M-94.0 151.8h.01M-142.4 107.6h.01M-171.7 48.8h.01M-177.7 -16.5h.01M-159.8 -79.6h.01M-120.3 -131.9h.01M-64.5 -166.4h.01M0.0 -238.0h.01M64.2 -229.2h.01M123.7 -203.4h.01M173.9 -162.4h.01M211.3 -109.5h.01M233.0 -48.4h.01M237.4 16.2h.01M224.3 79.7h.01M194.4 137.2h.01M150.2 184.6h.01M94.8 218.3h.01M32.4 235.8h.01M-32.4 235.8h.01M-94.8 218.3h.01M-150.2 184.6h.01M-194.4 137.2h.01M-224.3 79.7h.01M-237.4 16.2h.01M-233.0 -48.4h.01M-211.3 -109.5h.01M-173.9 -162.4h.01M-123.7 -203.4h.01M-64.2 -229.2h.01M0.0 -297.5h.01M64.0 -290.5h.01M124.9 -270.0h.01M180.0 -236.8h.01M226.7 -192.6h.01M262.8 -139.4h.01M286.7 -79.6h.01M297.1 -16.1h.01M293.6 48.1h.01M276.4 110.1h.01M246.2 167.0h.01M204.6 216.0h.01M153.4 254.9h.01M95.0 281.9h.01M32.2 295.8h.01M-32.2 295.8h.01M-95.0 281.9h.01M-153.4 254.9h.01M-204.6 216.0h.01M-246.2 167.0h.01M-276.4 110.1h.01M-293.6 48.1h.01M-297.1 -16.1h.01M-286.7 -79.6h.01M-262.8 -139.4h.01M-226.7 -192.6h.01M-180.0 -236.8h.01M-124.9 -270.0h.01M-64.0 -290.5h.01M0.0 -357.0h.01M65.6 -350.9h.01M129.0 -332.9h.01M187.9 -303.5h.01M240.5 -263.8h.01M284.9 -215.1h.01M319.6 -159.1h.01M343.4 -97.7h.01M355.5 -32.9h.01M355.5 32.9h.01M343.4 97.7h.01M319.6 159.1h.01M284.9 215.1h.01M240.5 263.8h.01M187.9 303.5h.01M129.0 332.9h.01M65.6 350.9h.01M0.0 357.0h.01M-65.6 350.9h.01M-129.0 332.9h.01M-187.9 303.5h.01M-240.5 263.8h.01M-284.9 215.1h.01M-319.6 159.1h.01M-343.4 97.7h.01M-355.5 32.9h.01M-355.5 -32.9h.01M-343.4 -97.7h.01M-319.6 -159.1h.01M-284.9 -215.1h.01M-240.5 -263.8h.01M-187.9 -303.5h.01M-129.0 -332.9h.01M-65.6 -350.9h.01M0.0 -416.5h.01M65.2 -411.4h.01M128.7 -396.1h.01M189.1 -371.1h.01M244.8 -337.0h.01M294.5 -294.5h.01M337.0 -244.8h.01M371.1 -189.1h.01M396.1 -128.7h.01M411.4 -65.2h.01M416.5 0.0h.01M411.4 65.2h.01M396.1 128.7h.01M371.1 189.1h.01M337.0 244.8h.01M294.5 294.5h.01M244.8 337.0h.01M189.1 371.1h.01M128.7 396.1h.01M65.2 411.4h.01M0.0 416.5h.01M-65.2 411.4h.01M-128.7 396.1h.01M-189.1 371.1h.01M-244.8 337.0h.01M-294.5 294.5h.01M-337.0 244.8h.01M-371.1 189.1h.01M-396.1 128.7h.01M-411.4 65.2h.01M-416.5 0.0h.01M-411.4 -65.2h.01M-396.1 -128.7h.01M-371.1 -189.1h.01M-337.0 -244.8h.01M-294.5 -294.5h.01M-244.8 -337.0h.01M-189.1 -371.1h.01M-128.7 -396.1h.01M-65.2 -411.4h.01M0.0 -476.0h.01M64.8 -471.6h.01M128.4 -458.3h.01M189.6 -436.6h.01M247.3 -406.7h.01M300.4 -369.2h.01M347.9 -324.9h.01M388.9 -274.5h.01M422.6 -219.0h.01M448.5 -159.4h.01M466.0 -96.8h.01M474.9 -32.5h.01M474.9 32.5h.01M466.0 96.8h.01M448.5 159.4h.01M422.6 219.0h.01M388.9 274.5h.01M347.9 324.9h.01M300.4 369.2h.01M247.3 406.7h.01M189.6 436.6h.01M128.4 458.3h.01M64.8 471.6h.01M0.0 476.0h.01M-64.8 471.6h.01M-128.4 458.3h.01M-189.6 436.6h.01M-247.3 406.7h.01M-300.4 369.2h.01M-347.9 324.9h.01M-388.9 274.5h.01M-422.6 219.0h.01M-448.5 159.4h.01M-466.0 96.8h.01M-474.9 32.5h.01M-474.9 -32.5h.01M-466.0 -96.8h.01M-448.5 -159.4h.01M-422.6 -219.0h.01M-388.9 -274.5h.01M-347.9 -324.9h.01M-300.4 -369.2h.01M-247.3 -406.7h.01M-189.6 -436.6h.01M-128.4 -458.3h.01M-64.8 -471.6h.01" stroke="var(--paper)" stroke-width="45" stroke-linecap="round" fill="none"></path><path d="" stroke="var(--ink)" stroke-width="48" stroke-linecap="round" fill="none" data-set="[[&quot;d&quot;,&quot;{taken}&quot;]]"></path><circle class="seat" cx="0" cy="0" style="r: 0px" fill="var(--live)" data-set="[[&quot;cx&quot;,&quot;{gx}&quot;],[&quot;cy&quot;,&quot;{gy}&quot;],[&quot;style&quot;,&quot;r: {grow}px&quot;]]"></circle></svg>
+<div style="position: relative; width: min(100%, max(480px, 100vh - 144px)); margin: 0 auto" data-ref="setField" data-on="mouseleave:away">
+<svg viewBox="-500 -500 1000 1000" role="img" aria-label="0 notes" style="display: block; width: 100%; height: auto; overflow: visible" data-ref="setSeats" data-set="[[&quot;aria-label&quot;,&quot;{tally}&quot;]]"><path d="M0.0 0.0h.01M0.0 -59.5h.01M51.5 -29.8h.01M51.5 29.7h.01M0.0 59.5h.01M-51.5 29.8h.01M-51.5 -29.8h.01M0.0 -119.0h.01M64.3 -100.1h.01M108.2 -49.4h.01M117.8 16.9h.01M89.9 77.9h.01M33.5 114.2h.01M-33.5 114.2h.01M-89.9 77.9h.01M-117.8 16.9h.01M-108.2 -49.4h.01M-64.3 -100.1h.01M0.0 -178.5h.01M64.5 -166.4h.01M120.3 -131.9h.01M159.8 -79.6h.01M177.7 -16.5h.01M171.7 48.8h.01M142.4 107.6h.01M94.0 151.8h.01M32.8 175.5h.01M-32.8 175.5h.01M-94.0 151.8h.01M-142.4 107.6h.01M-171.7 48.8h.01M-177.7 -16.5h.01M-159.8 -79.6h.01M-120.3 -131.9h.01M-64.5 -166.4h.01M0.0 -238.0h.01M64.2 -229.2h.01M123.7 -203.4h.01M173.9 -162.4h.01M211.3 -109.5h.01M233.0 -48.4h.01M237.4 16.2h.01M224.3 79.7h.01M194.4 137.2h.01M150.2 184.6h.01M94.8 218.3h.01M32.4 235.8h.01M-32.4 235.8h.01M-94.8 218.3h.01M-150.2 184.6h.01M-194.4 137.2h.01M-224.3 79.7h.01M-237.4 16.2h.01M-233.0 -48.4h.01M-211.3 -109.5h.01M-173.9 -162.4h.01M-123.7 -203.4h.01M-64.2 -229.2h.01M0.0 -297.5h.01M64.0 -290.5h.01M124.9 -270.0h.01M180.0 -236.8h.01M226.7 -192.6h.01M262.8 -139.4h.01M286.7 -79.6h.01M297.1 -16.1h.01M293.6 48.1h.01M276.4 110.1h.01M246.2 167.0h.01M204.6 216.0h.01M153.4 254.9h.01M95.0 281.9h.01M32.2 295.8h.01M-32.2 295.8h.01M-95.0 281.9h.01M-153.4 254.9h.01M-204.6 216.0h.01M-246.2 167.0h.01M-276.4 110.1h.01M-293.6 48.1h.01M-297.1 -16.1h.01M-286.7 -79.6h.01M-262.8 -139.4h.01M-226.7 -192.6h.01M-180.0 -236.8h.01M-124.9 -270.0h.01M-64.0 -290.5h.01M0.0 -357.0h.01M65.6 -350.9h.01M129.0 -332.9h.01M187.9 -303.5h.01M240.5 -263.8h.01M284.9 -215.1h.01M319.6 -159.1h.01M343.4 -97.7h.01M355.5 -32.9h.01M355.5 32.9h.01M343.4 97.7h.01M319.6 159.1h.01M284.9 215.1h.01M240.5 263.8h.01M187.9 303.5h.01M129.0 332.9h.01M65.6 350.9h.01M0.0 357.0h.01M-65.6 350.9h.01M-129.0 332.9h.01M-187.9 303.5h.01M-240.5 263.8h.01M-284.9 215.1h.01M-319.6 159.1h.01M-343.4 97.7h.01M-355.5 32.9h.01M-355.5 -32.9h.01M-343.4 -97.7h.01M-319.6 -159.1h.01M-284.9 -215.1h.01M-240.5 -263.8h.01M-187.9 -303.5h.01M-129.0 -332.9h.01M-65.6 -350.9h.01M0.0 -416.5h.01M65.2 -411.4h.01M128.7 -396.1h.01M189.1 -371.1h.01M244.8 -337.0h.01M294.5 -294.5h.01M337.0 -244.8h.01M371.1 -189.1h.01M396.1 -128.7h.01M411.4 -65.2h.01M416.5 0.0h.01M411.4 65.2h.01M396.1 128.7h.01M371.1 189.1h.01M337.0 244.8h.01M294.5 294.5h.01M244.8 337.0h.01M189.1 371.1h.01M128.7 396.1h.01M65.2 411.4h.01M0.0 416.5h.01M-65.2 411.4h.01M-128.7 396.1h.01M-189.1 371.1h.01M-244.8 337.0h.01M-294.5 294.5h.01M-337.0 244.8h.01M-371.1 189.1h.01M-396.1 128.7h.01M-411.4 65.2h.01M-416.5 0.0h.01M-411.4 -65.2h.01M-396.1 -128.7h.01M-371.1 -189.1h.01M-337.0 -244.8h.01M-294.5 -294.5h.01M-244.8 -337.0h.01M-189.1 -371.1h.01M-128.7 -396.1h.01M-65.2 -411.4h.01M0.0 -476.0h.01M64.8 -471.6h.01M128.4 -458.3h.01M189.6 -436.6h.01M247.3 -406.7h.01M300.4 -369.2h.01M347.9 -324.9h.01M388.9 -274.5h.01M422.6 -219.0h.01M448.5 -159.4h.01M466.0 -96.8h.01M474.9 -32.5h.01M474.9 32.5h.01M466.0 96.8h.01M448.5 159.4h.01M422.6 219.0h.01M388.9 274.5h.01M347.9 324.9h.01M300.4 369.2h.01M247.3 406.7h.01M189.6 436.6h.01M128.4 458.3h.01M64.8 471.6h.01M0.0 476.0h.01M-64.8 471.6h.01M-128.4 458.3h.01M-189.6 436.6h.01M-247.3 406.7h.01M-300.4 369.2h.01M-347.9 324.9h.01M-388.9 274.5h.01M-422.6 219.0h.01M-448.5 159.4h.01M-466.0 96.8h.01M-474.9 32.5h.01M-474.9 -32.5h.01M-466.0 -96.8h.01M-448.5 -159.4h.01M-422.6 -219.0h.01M-388.9 -274.5h.01M-347.9 -324.9h.01M-300.4 -369.2h.01M-247.3 -406.7h.01M-189.6 -436.6h.01M-128.4 -458.3h.01M-64.8 -471.6h.01" stroke="var(--ink)" stroke-width="48" stroke-linecap="round" fill="none"></path><path d="M0.0 0.0h.01M0.0 -59.5h.01M51.5 -29.8h.01M51.5 29.7h.01M0.0 59.5h.01M-51.5 29.8h.01M-51.5 -29.8h.01M0.0 -119.0h.01M64.3 -100.1h.01M108.2 -49.4h.01M117.8 16.9h.01M89.9 77.9h.01M33.5 114.2h.01M-33.5 114.2h.01M-89.9 77.9h.01M-117.8 16.9h.01M-108.2 -49.4h.01M-64.3 -100.1h.01M0.0 -178.5h.01M64.5 -166.4h.01M120.3 -131.9h.01M159.8 -79.6h.01M177.7 -16.5h.01M171.7 48.8h.01M142.4 107.6h.01M94.0 151.8h.01M32.8 175.5h.01M-32.8 175.5h.01M-94.0 151.8h.01M-142.4 107.6h.01M-171.7 48.8h.01M-177.7 -16.5h.01M-159.8 -79.6h.01M-120.3 -131.9h.01M-64.5 -166.4h.01M0.0 -238.0h.01M64.2 -229.2h.01M123.7 -203.4h.01M173.9 -162.4h.01M211.3 -109.5h.01M233.0 -48.4h.01M237.4 16.2h.01M224.3 79.7h.01M194.4 137.2h.01M150.2 184.6h.01M94.8 218.3h.01M32.4 235.8h.01M-32.4 235.8h.01M-94.8 218.3h.01M-150.2 184.6h.01M-194.4 137.2h.01M-224.3 79.7h.01M-237.4 16.2h.01M-233.0 -48.4h.01M-211.3 -109.5h.01M-173.9 -162.4h.01M-123.7 -203.4h.01M-64.2 -229.2h.01M0.0 -297.5h.01M64.0 -290.5h.01M124.9 -270.0h.01M180.0 -236.8h.01M226.7 -192.6h.01M262.8 -139.4h.01M286.7 -79.6h.01M297.1 -16.1h.01M293.6 48.1h.01M276.4 110.1h.01M246.2 167.0h.01M204.6 216.0h.01M153.4 254.9h.01M95.0 281.9h.01M32.2 295.8h.01M-32.2 295.8h.01M-95.0 281.9h.01M-153.4 254.9h.01M-204.6 216.0h.01M-246.2 167.0h.01M-276.4 110.1h.01M-293.6 48.1h.01M-297.1 -16.1h.01M-286.7 -79.6h.01M-262.8 -139.4h.01M-226.7 -192.6h.01M-180.0 -236.8h.01M-124.9 -270.0h.01M-64.0 -290.5h.01M0.0 -357.0h.01M65.6 -350.9h.01M129.0 -332.9h.01M187.9 -303.5h.01M240.5 -263.8h.01M284.9 -215.1h.01M319.6 -159.1h.01M343.4 -97.7h.01M355.5 -32.9h.01M355.5 32.9h.01M343.4 97.7h.01M319.6 159.1h.01M284.9 215.1h.01M240.5 263.8h.01M187.9 303.5h.01M129.0 332.9h.01M65.6 350.9h.01M0.0 357.0h.01M-65.6 350.9h.01M-129.0 332.9h.01M-187.9 303.5h.01M-240.5 263.8h.01M-284.9 215.1h.01M-319.6 159.1h.01M-343.4 97.7h.01M-355.5 32.9h.01M-355.5 -32.9h.01M-343.4 -97.7h.01M-319.6 -159.1h.01M-284.9 -215.1h.01M-240.5 -263.8h.01M-187.9 -303.5h.01M-129.0 -332.9h.01M-65.6 -350.9h.01M0.0 -416.5h.01M65.2 -411.4h.01M128.7 -396.1h.01M189.1 -371.1h.01M244.8 -337.0h.01M294.5 -294.5h.01M337.0 -244.8h.01M371.1 -189.1h.01M396.1 -128.7h.01M411.4 -65.2h.01M416.5 0.0h.01M411.4 65.2h.01M396.1 128.7h.01M371.1 189.1h.01M337.0 244.8h.01M294.5 294.5h.01M244.8 337.0h.01M189.1 371.1h.01M128.7 396.1h.01M65.2 411.4h.01M0.0 416.5h.01M-65.2 411.4h.01M-128.7 396.1h.01M-189.1 371.1h.01M-244.8 337.0h.01M-294.5 294.5h.01M-337.0 244.8h.01M-371.1 189.1h.01M-396.1 128.7h.01M-411.4 65.2h.01M-416.5 0.0h.01M-411.4 -65.2h.01M-396.1 -128.7h.01M-371.1 -189.1h.01M-337.0 -244.8h.01M-294.5 -294.5h.01M-244.8 -337.0h.01M-189.1 -371.1h.01M-128.7 -396.1h.01M-65.2 -411.4h.01M0.0 -476.0h.01M64.8 -471.6h.01M128.4 -458.3h.01M189.6 -436.6h.01M247.3 -406.7h.01M300.4 -369.2h.01M347.9 -324.9h.01M388.9 -274.5h.01M422.6 -219.0h.01M448.5 -159.4h.01M466.0 -96.8h.01M474.9 -32.5h.01M474.9 32.5h.01M466.0 96.8h.01M448.5 159.4h.01M422.6 219.0h.01M388.9 274.5h.01M347.9 324.9h.01M300.4 369.2h.01M247.3 406.7h.01M189.6 436.6h.01M128.4 458.3h.01M64.8 471.6h.01M0.0 476.0h.01M-64.8 471.6h.01M-128.4 458.3h.01M-189.6 436.6h.01M-247.3 406.7h.01M-300.4 369.2h.01M-347.9 324.9h.01M-388.9 274.5h.01M-422.6 219.0h.01M-448.5 159.4h.01M-466.0 96.8h.01M-474.9 32.5h.01M-474.9 -32.5h.01M-466.0 -96.8h.01M-448.5 -159.4h.01M-422.6 -219.0h.01M-388.9 -274.5h.01M-347.9 -324.9h.01M-300.4 -369.2h.01M-247.3 -406.7h.01M-189.6 -436.6h.01M-128.4 -458.3h.01M-64.8 -471.6h.01" stroke="var(--paper)" stroke-width="45" stroke-linecap="round" fill="none"></path><path d="" stroke="var(--ink)" stroke-width="48" stroke-linecap="round" fill="none" data-set="[[&quot;d&quot;,&quot;{taken}&quot;]]"></path><circle class="seat" cx="0" cy="0" style="r: 8px" fill="var(--live)" data-set="[[&quot;class&quot;,&quot;{seat}&quot;],[&quot;cx&quot;,&quot;{gx}&quot;],[&quot;cy&quot;,&quot;{gy}&quot;],[&quot;style&quot;,&quot;r: {grow}px&quot;]]"></circle></svg>
 <div id="notes"></div>
+<canvas aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none" data-ref="setWords"></canvas>
+<button type="button" class="bloom still" style="left: 50%; top: 50%; width: 76%; font-size: 42.0px" data-on="click:fold" data-set="[[&quot;class&quot;,&quot;{bloom}&quot;],[&quot;style&quot;,&quot;left: {bx}; top: {by}; width: {size}; font-size: {type}&quot;]]"><span data-text="said"></span><span style="display: block; margin-top: 16px; font-size: 16px; letter-spacing: 0" data-text="from"></span></button>
 </div>
 </section>
 </main>
@@ -213,7 +217,7 @@ class Page {
     this.marks.push(once((v) => v.filled.length + '|' + v.tally, () => {
       box.replaceChildren(...this.v.filled.map((n) => {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'note-dot'; b.setAttribute('aria-label', n.label); b.style.left = n.left; b.style.top = n.top;
-        ['mouseenter', 'focus', 'click'].forEach((k) => b.addEventListener(k, n.read)); return b;
+        b.addEventListener('mouseenter', n.point); ['focus', 'click'].forEach((k) => b.addEventListener(k, n.read)); return b;
       }));
     }));
     this.paint();
@@ -238,13 +242,17 @@ class Component extends Page {
   ICONS = {'mother': 'M8.6 4.5a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0-4.8 0M9 2.9C7 1.9 5.6 3.4 6.3 5.2c.3.9.1 1.5-.5 2M9.3 8.6c-1.9.9-2.9 2.9-2.9 5.3 0 2.7.9 3.9.9 7.9M12 8.4c1.2.7 1.6 1.7 1.8 2.8 2.7.3 4.4 2.1 4.4 4.3s-1.8 3.8-4.6 3.9l-.3 2.4M13.6 17.1c-1.4-.9-2.2-1.6-2.2-2.6a1.2 1.2 0 0 1 2.2-.6 1.2 1.2 0 0 1 2.2.6c0 1-.8 1.7-2.2 2.6z', 'child': 'M4.9 10.6a7.3 7.3 0 1 1 14.2 0c1 .1 1.7.9 1.7 1.9s-.7 1.8-1.7 1.9a7.3 7.3 0 0 1-14.2 0c-1-.1-1.7-.9-1.7-1.9s.7-1.8 1.7-1.9zM12 5.2c1.7.4 2.8-.4 2.7-1.5M9.2 11.8v.4M14.8 11.8v.4M9.6 15.4c1.4 1.2 3.4 1.2 4.8 0', 'food': 'M12 7.6c-1.5-1.1-3.2-1.4-4.8-.8-2.3.8-3.6 3-3.4 5.9.3 4 2.8 7.9 5.3 7.9 1.1 0 1.7-.6 2.9-.6s1.8.6 2.9.6c2.5 0 5-3.9 5.3-7.9.2-2.9-1.1-5.1-3.4-5.9-1.6-.6-3.3-.3-4.8.8zM12 7.6c0-1.7-.3-2.9-1.2-4M12.6 5.2c.3-2 1.8-3.1 4-3.1.1 2.1-1.4 3.4-4 3.1z', 'clinic': 'M4.2 20.3V10.2L12 4l7.8 6.2v10.1zM12 10.6v6M9 13.6h6', 'mind': 'M9 20.6v-3H7.6a1.9 1.9 0 0 1-1.9-1.9v-2.3l-1.5-.8 1.6-2.9a7.1 7.1 0 1 1 11.2 6.4v4.5M12.6 13.1c-1.8-1.2-3-2.2-3-3.6a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.4-1.2 2.4-3 3.6z', 'skin': 'M6.2 6.4a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0-5.6 0M12.7 10.6a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0-4.2 0M3.8 20.4v-4.2a5 5 0 0 1 5-5h.6c.6 3.6 2.4 5.6 5.4 5.6h1.6M9.4 20.4h6.8a3.9 3.9 0 0 0 3.9-3.9 3.4 3.4 0 0 0-1.6-2.9', 'germ': 'M12 3.4l7.4 2.7v5.4c0 4.4-3 7.5-7.4 9.1-4.4-1.6-7.4-4.7-7.4-9.1V6.1zM9.9 11.8a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0-4.2 0M12 9.7V7.9M12 13.9v1.8M9.9 11.8H8.1M14.1 11.8h1.8M10.5 10.3L9.3 9.1M13.5 13.3l1.2 1.2M13.5 10.3l1.2-1.2M10.5 13.3l-1.2 1.2', 'wash': 'M3.6 3v5.2M3.6 5.6h7.2a3 3 0 0 1 3 3v.8M8.2 5.6V3M6.6 3h3.2M13.8 11.3c1 1.200 1 2.300 0 2.300s-1-1.100 0-2.300zM3.8 15.6h2.7c1.2 0 2 .4 2.9 1.1h3.4a1.35 1.35 0 0 1 0 2.7H9.7M13.8 17.2l4-2.2a1.5 1.5 0 0 1 1.6 2.5l-4.6 3.2c-.8.5-1.6.7-2.6.7H3.8'};
   // Mother and child, each with six themes around: centre, dot, ring, dot on the ring.
   DUO = [[-159, 112, 205, 62], [194, 88, 165, 52]];
-  state = { i: 1, shown: 1, quiet: true, name: '', text: '', notes: [], open: -1, tell: '' };
+  state = { i: 1, shown: 1, quiet: true, name: '', text: '', notes: [], open: -1, phase: 'still', tell: '', busy: false };
   cache = {};
   calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  // The guestbook: page, Apps Script, Google Sheet, and back.
-  API = 'https://script.google.com/macros/s/AKfycbwv1PTreUrRPqlQAWw-59b4vPvjvuDzhVSBll4qZfhUUAxL_JAkt3m1g3zzxPWcmT_0/exec';
+  // The guestbook.
+  setField = (el) => { this.field0 = el; };
+  setSeats = (el) => { this.seatsEl = el; };
+  setWords = (el) => { this.words = el; };
   setName = (e) => this.setState({ name: e.target.value });
-  setText = (e) => this.setState({ text: e.target.value });
+  setText = (e) => { clearTimeout(this.turn0); this.setState({ text: e.target.value, tell: '' }); };
+  // Page, Apps Script, Google Sheet, and back.
+  API = 'https://script.google.com/macros/s/AKfycbwv1PTreUrRPqlQAWw-59b4vPvjvuDzhVSBll4qZfhUUAxL_JAkt3m1g3zzxPWcmT_0/exec';
   take(j) {
     if (!j || !j.ok) throw new Error((j && j.error) || 'bad response');
     return (j.notes || []).slice().sort((a, b) => Date.parse(a.time) - Date.parse(b.time)).slice(-206).map((n) => ({ name: n.name || 'Anonymous', text: String(n.message || '') }));
@@ -255,24 +263,91 @@ class Component extends Page {
   };
   post = async () => {
     const text = this.state.text.trim(), name = this.state.name.trim();
-    if (text.length < 2 || this.busy) return;
+    if (text.length < 2 || this.state.busy) return;
     let last = 0; try { last = +localStorage.getItem('pvh_gb_last') || 0; } catch (e) { /* private mode */ }
-    if (Date.now() - last < 30000) { this.setState({ open: -1, tell: 'Thanks. Please wait a few seconds before the next note.' }); return; }
-    this.busy = true; this.setState({ open: -1, tell: 'Sending your note.' });
+    if (Date.now() - last < 30000) { this.setState({ tell: 'Thanks. Please wait a few seconds before the next note.' }); return; }
+    this.setState({ busy: true, tell: 'Sending your note.' });
+    let notes;
     try {
       const r = await fetch(this.API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ page: 'mono-v5', type: 'note', name, org: '', message: text, website: document.getElementById('website').value }), redirect: 'follow' });
-      const notes = this.take(await r.json());
-      try { localStorage.setItem('pvh_gb_last', String(Date.now())); } catch (e) { /* private mode */ }
-      this.setState({ notes, text: '', tell: '', open: notes.length - 1 });
-    } catch (e) { this.setState({ tell: 'That did not go through. Your note is still here, please try again in a minute.' }); }
-    this.busy = false;
+      notes = this.take(await r.json());
+    } catch (e) { this.setState({ busy: false, tell: 'That did not go through. Your note is still here, please try again in a minute.' }); return; }
+    try { localStorage.setItem('pvh_gb_last', String(Date.now())); } catch (e) { /* private mode */ }
+    this.posted(notes, name);
   };
+  // A new note: the seats fly up and write a thank-you, go back, and the note opens from its own dot.
+  posted(notes, name) {
+    this.setState({ notes, text: '', busy: false, tell: 'Posted. Thank you.', phase: this.state.phase === 'shown' ? 'down' : 'still' });
+    this.write(name, () => this.read(Math.min(notes.length, 206) - 1));
+  }
+  read = (j) => {
+    clearTimeout(this.turn0); clearTimeout(this.point0);
+    if (this.writing || (j === this.state.open && this.state.phase === 'shown')) return;
+    const open = () => { this.setState({ open: j, phase: 'still' }); requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ phase: 'shown' }))); };
+    if (this.state.phase === 'shown') { this.setState({ phase: 'down' }); this.turn0 = setTimeout(open, this.calm.matches ? 0 : 820); } else open();
+    this.tour0(9000);
+  };
+  fold = () => { clearTimeout(this.next0); this.rested = true; this.setState({ phase: 'down' }); };
+  away = () => clearTimeout(this.point0);
+  // Left alone and in view, the notes open one after another. Closing one ends it.
+  tour0(ms) {
+    clearTimeout(this.next0);
+    if (this.calm.matches || this.rested) return;
+    this.next0 = setTimeout(() => {
+      const n = Math.min(this.state.notes.length, 206), r = this.field0 && this.field0.getBoundingClientRect(), seen = r && r.top < window.innerHeight * 0.6 && r.bottom > window.innerHeight * 0.4;
+      if (n > (this.state.phase === 'shown' ? 1 : 0) && seen && !document.hidden && !this.state.text && !this.writing && window.innerHeight < 2000) this.read(this.state.open > 0 ? this.state.open - 1 : n - 1);
+      else this.tour0(1500);
+    }, ms);
+  }
+  // Points that spell the lines, taken from the page's own typeface, so any language works.
+  spell(lines, most) {
+    const c = document.createElement('canvas'); c.width = c.height = 1000;
+    const g = c.getContext('2d', { willReadFrequently: true }), face = 'px "Be Vietnam Pro", "Helvetica Neue", Arial, sans-serif';
+    g.font = '100' + face;
+    const px = Math.min(230, 96000 / Math.max(...lines.map((t) => g.measureText(t).width)));
+    g.font = px + face; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = px * 0.045; g.lineJoin = 'round';
+    lines.forEach((t, k) => { const y = 500 + (k - (lines.length - 1) / 2) * px * 1.25; g.fillText(t, 500, y); g.strokeText(t, 500, y); });
+    const on = g.getImageData(0, 0, 1000, 1000).data;
+    for (let d = 7; ; d += 0.5) {
+      const pts = [];
+      for (let j = 0, y = 4; y < 1000; y += d * 0.866, j++) for (let x = j % 2 ? d / 2 : 0; x < 1000; x += d) if (on[4 * ((y | 0) * 1000 + (x | 0)) + 3] > 120) pts.push([x - 500, y - 500, lines.length > 1 && y > 500 ? 1 : 0]);
+      if (pts.length <= most) return { pts, r: d * 0.44 };
+    }
+  }
+  write(name, then) {
+    const el = this.words, first = name.length > 14 ? name.split(/\s+/)[0].slice(0, 14) : name;
+    if (this.calm.matches || !el || !el.clientWidth) { then(); return; }
+    const seats = this.seats, taken = Math.min(this.state.notes.length, 206), each = 8, all = [], l = this.look(), ink = this.rgb(l.ink), paper = this.rgb(l.paper), live = this.rgb(l.live);
+    const { pts, r } = this.spell(first && !/^anonymous$/i.test(first) ? ['Thank you,', first] : ['Thank you'], seats.length * each);
+    seats.forEach((p, j) => { for (let q = 0; q < each; q++) all.push([p[0], p[1], j < taken ? (j === taken - 1 ? live : ink) : paper]); });
+    all.sort((a, b) => a[0] - b[0] || a[1] - b[1]); pts.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const to = all.map((p, j) => pts[Math.floor(j * pts.length / all.length)]), dpr = window.devicePixelRatio || 1, px = Math.round(el.clientWidth * dpr), g = el.getContext('2d'), z = px / 1000;
+    const mix = (a, b, e) => 'rgb(' + a.map((v, k) => Math.round(v + (b[k] - v) * e)).join(',') + ')';
+    const paint = (e) => {
+      g.setTransform(z, 0, 0, z, px / 2, px / 2); g.clearRect(-501, -501, 1002, 1002); g.lineWidth = 1.5; g.strokeStyle = l.ink;
+      const R0 = 24 + (r - 24) * e, tint = new Map();
+      for (let j = 0; j < all.length; j++) {
+        const p = all[j], t = to[j], key = p[2], k = t[2];
+        let c = tint.get(key); if (!c) tint.set(key, c = [mix(key, ink, e), mix(key, live, e)]);
+        g.fillStyle = c[k]; g.beginPath(); g.arc(p[0] + (t[0] - p[0]) * e, p[1] + (t[1] - p[1]) * e, R0, 0, 6.2832); g.fill();
+        if (e < 0.98 && key === paper) { g.globalAlpha = 1 - e; g.stroke(); g.globalAlpha = 1; }
+      }
+    };
+    el.width = px; el.height = px; this.writing = true;
+    const run = (from, end, ms, done) => { const t0 = performance.now(); const tick = (now) => { const t = Math.min(1, Math.max(0, (now - t0) / ms)), e = t * t * t * (t * (6 * t - 15) + 10); paint(from + (end - from) * e); if (t < 1) this.fly = requestAnimationFrame(tick); else done(); }; this.fly = requestAnimationFrame(tick); };
+    paint(0); this.seatsEl.style.visibility = 'hidden';
+    run(0, 1, 1500, () => { this.hold0 = setTimeout(() => run(1, 0, 1300, () => { this.seatsEl.style.visibility = ''; g.clearRect(-501, -501, 1002, 1002); this.writing = false; then(); }), 2000); });
+  }
   book(l) {
-    const { name, text, notes, open } = this.state, all = this.seats || (this.seats = this.ringed([1, 6, 11, 17, 23, 29, 34, 40, 46], 24)), n = Math.min(notes.length, all.length - 1), len = text.trim().length, note = notes[open];
+    const { name, text, notes, open, phase, tell, busy } = this.state, all = this.seats || (this.seats = this.ringed([1, 6, 11, 17, 23, 29, 34, 40, 46], 24)), n = Math.min(notes.length, all.length - 1), len = text.trim().length, note = notes[open], seat = all[open] || [0, 0], up = phase === 'shown';
+    const long = note ? note.text.length : 0, wide = long > 110 ? 1 : 0.76, D = wide * ((this.field0 && this.field0.clientWidth) || 700);
     return {
-      name, text, setName: this.setName, setText: this.setText, post: this.post, seats: this.free || (this.free = this.trace(all)), taken: this.trace(all.slice(0, n)), gx: all[n][0], gy: all[n][1],
-      grow: len ? Math.min(24, 6 + len * 0.6) : 0, go: len > 1 ? l.ink : l.mute, said: note ? note.text : this.state.tell, by: note ? note.name : '', tally: n === 1 ? '1 note' : n + ' notes',
-      filled: notes.slice(0, n).map((o, j) => ({ label: o.name + ': ' + o.text, read: () => this.setState({ open: j }), left: (all[j][0] + 476) / 10 + '%', top: (all[j][1] + 476) / 10 + '%' })),
+      name, text, tell, setName: this.setName, setText: this.setText, post: this.post, fold: this.fold, away: this.away, setField: this.setField, setSeats: this.setSeats, setWords: this.setWords,
+      seats: this.free || (this.free = this.trace(all)), taken: this.trace(all.slice(0, n)), gx: all[n][0], gy: all[n][1], seat: busy ? 'seat wait' : 'seat',
+      grow: busy ? 24 : len ? Math.min(24, 8 + len * 0.6) : 8, go: len > 1 && !busy ? l.ink : l.mute, tally: n === 1 ? '1 note' : n + ' notes',
+      said: note ? note.text : '', from: note ? note.name : '', bloom: 'bloom ' + phase, bx: up ? '50%' : (seat[0] + 500) / 10 + '%', by: up ? '50%' : (seat[1] + 500) / 10 + '%', size: 100 * wide + '%',
+      type: Math.max(14, Math.min(42, Math.sqrt(0.4 * D * D / (Math.max(12, long) * 0.72)))).toFixed(1) + 'px',
+      filled: notes.slice(0, n).map((o, j) => ({ label: o.name + ': ' + o.text, read: () => { this.rested = false; this.read(j); }, point: () => { clearTimeout(this.point0); this.point0 = setTimeout(() => { this.rested = false; this.read(j); }, 180); }, left: (all[j][0] + 476) / 10 + '%', top: (all[j][1] + 476) / 10 + '%' })),
     };
   }
   setPath = (el) => { this.path = el; };
@@ -414,6 +489,7 @@ class Component extends Page {
     };
     window.addEventListener('resize', this.fit);
     this.fit();
+    this.tour0(2500);
     this.load();
   }
   open() {
@@ -424,7 +500,7 @@ class Component extends Page {
     this.setState({ i: 0 });
     this.timer = setTimeout(() => { this.move(0, 1000 * (this.props.pace ?? 1.4) + 400); this.show(); }, 500);
   }
-  componentWillUnmount() { window.removeEventListener('resize', this.fit); clearTimeout(this.timer); clearTimeout(this.tour); clearTimeout(this.rest0); cancelAnimationFrame(this.raf); }
+  componentWillUnmount() { window.removeEventListener('resize', this.fit); [this.turn0, this.point0, this.next0, this.hold0].forEach(clearTimeout); cancelAnimationFrame(this.fly); clearTimeout(this.timer); clearTimeout(this.tour); clearTimeout(this.rest0); cancelAnimationFrame(this.raf); }
 
   renderVals() {
     const { i, shown } = this.state, l = this.look(), s = this.dots(shown);

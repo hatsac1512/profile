@@ -26,7 +26,7 @@ h3{margin:0;font:inherit;text-wrap:pretty}
 a:focus-visible{outline:2px solid var(--live);outline-offset:4px}
 @container (max-width:860px){
 .back{width:72px;height:72px;margin-left:auto}
-.split{grid-template-columns:minmax(0,1fr);row-gap:28px}.exits{order:-1;justify-self:start}.exits a{margin:0 24px 0 0}
+.split{grid-template-columns:minmax(0,1fr);row-gap:28px}.exits{order:-1;justify-self:start}.exits{display:flex;flex-wrap:wrap;gap:4px 24px}.exits a{margin:0;white-space:nowrap}.exits a[href^="mail"]{order:1}
 .row,.two{grid-template-columns:minmax(0,1fr)}.row>p{order:-1}
 }
 </style>
@@ -37,7 +37,7 @@ a:focus-visible{outline:2px solid var(--live);outline-offset:4px}
 <header class="split">
 <div><h1 class="say">Pham Van Hien,<br>detailed CV.</h1>
 <p style="margin: 16px 0 0; max-width: 440px; color: var(--soft); text-wrap: pretty">Twelve years with WHO and Viet Nam’s Ministry of Health. Based in Hanoi, available now, remote or relocation.</p></div>
-<nav class="say exits" aria-label="Links"><a href="index.html">Profile</a><a href="mailto:hatsac1512@gmail.com">Email</a><a href="https://www.linkedin.com/in/pham-van-hien-86892aa0">LinkedIn</a></nav>
+<nav class="say exits" aria-label="Links"><a href="index.html">Profile</a><a href="mailto:hatsac1512@gmail.com">hatsac1512@gmail.com</a><a href="https://www.linkedin.com/in/pham-van-hien-86892aa0">LinkedIn</a></nav>
 </header>
 <section class="split line" style="padding-top: clamp(72px, 9cqw, 136px)">
 <h2 class="say">Experience</h2>
