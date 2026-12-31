@@ -16,9 +16,9 @@
 <style>
 body{margin:0}
 a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}a:hover{color:inherit;text-decoration-thickness:2px}
-.say{margin:0 0 0 -.045em;padding:0;font:inherit;font-size:clamp(30px,2.64cqw,42px);line-height:1.22;letter-spacing:-.028em;text-wrap:balance}
+.say{margin:0 0 0 -.045em;padding:0;font:inherit;font-size:clamp(30px,2.64vw,42px);font-size:clamp(30px,2.64cqw,42px);line-height:1.22;letter-spacing:-.028em;text-wrap:balance}
 h3{margin:0;font:inherit;text-wrap:pretty}
-.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:3.34cqw}.line{align-items:first baseline}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:3.34vw;column-gap:3.34cqw}.line{align-items:first baseline}
 .stack{display:grid;gap:36px}.row{display:grid;grid-template-columns:minmax(0,1fr) 185px;column-gap:24px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
 .exits{justify-self:end}.exits a{font-size:16px;letter-spacing:0;margin-left:28px}
@@ -29,17 +29,24 @@ a:focus-visible{outline:2px solid var(--live);outline-offset:4px}
 .split{grid-template-columns:minmax(0,1fr);row-gap:28px}.exits{order:-1;justify-self:start}.exits{display:flex;flex-wrap:wrap;gap:4px 24px}.exits a{margin:0;white-space:nowrap}.exits a[href^="mail"]{order:1}
 .row,.two{grid-template-columns:minmax(0,1fr)}.row>p{order:-1}
 }
+@supports not (container-type:inline-size){
+@media (max-width:860px){
+.back{width:72px;height:72px;margin-left:auto}
+.split{grid-template-columns:minmax(0,1fr);row-gap:28px}.exits{order:-1;justify-self:start}.exits{display:flex;flex-wrap:wrap;gap:4px 24px}.exits a{margin:0;white-space:nowrap}.exits a[href^="mail"]{order:1}
+.row,.two{grid-template-columns:minmax(0,1fr)}.row>p{order:-1}
+}
+}
 </style>
 </head>
 <body>
 <div style="--paper: #E8EDEF; --ink: #000000; --soft: #4C5358; --mute: #747B81; --live: #B3121D; container-type: inline-size; min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased">
-<main style="max-width: 1600px; margin: 0 auto; padding: clamp(24px, 3.05cqw, 44px) clamp(20px, 3.34cqw, 56px) clamp(48px, 6cqw, 88px); box-sizing: border-box">
+<main style="max-width: 1600px; margin: 0 auto; padding: clamp(24px, 3.05vw, 44px) clamp(20px, 3.34vw, 56px) clamp(48px, 6vw, 88px); padding: clamp(24px, 3.05cqw, 44px) clamp(20px, 3.34cqw, 56px) clamp(48px, 6cqw, 88px); box-sizing: border-box">
 <header class="split">
 <div><h1 class="say">Pham Van Hien,<br>detailed CV.</h1>
 <p style="margin: 16px 0 0; max-width: 440px; color: var(--soft); text-wrap: pretty">Twelve years with WHO and Viet Nam’s Ministry of Health. Based in Hanoi, available now, remote or relocation.</p></div>
 <nav class="say exits" aria-label="Links"><a href="index.html">Profile</a><a href="mailto:hatsac1512@gmail.com">hatsac1512@gmail.com</a><a href="https://www.linkedin.com/in/pham-van-hien-86892aa0">LinkedIn</a></nav>
 </header>
-<section class="split line" style="padding-top: clamp(72px, 9cqw, 136px)">
+<section class="split line" style="padding-top: clamp(72px, 9vw, 136px); padding-top: clamp(72px, 9cqw, 136px)">
 <h2 class="say">Experience</h2>
 <div class="stack">
 <div class="row"><div><h3>Consultant, data management and analytics</h3><p style="margin: 0; color: var(--soft)">WHO Regional Office for the Western Pacific, Manila, then remote from Hanoi</p><p style="margin: 8px 0 0; max-width: 62ch">Infection prevention (IPC) and health care-associated infection (HAI) surveillance for 25 countries and areas: requirements with the IPC team, KoboToolbox forms, an R and Quarto pipeline, the dashboard on the WHO website, training for country focal points, and the technical contracts.</p><p style="margin: 8px 0 0; max-width: 62ch">Main analyst for the regional newborn care reviews: 7 countries, 207 facilities.</p><p style="margin: 8px 0 0; max-width: 62ch">Coordinated clinical experts to develop 35+ maternal, newborn and child health indicators with common definitions, and built the regional database.</p><p style="margin: 8px 0 0; max-width: 62ch">Dashboards for patient safety, primary health care and rehabilitation.</p></div><p style="margin: 0; color: var(--soft)">Apr 2024 – Dec 2026</p></div>
@@ -49,14 +56,14 @@ a:focus-visible{outline:2px solid var(--live);outline-offset:4px}
 <div class="row"><div><h3>Evaluation intern, volunteer</h3><p style="margin: 0; color: var(--soft)">Global Health Action, Atlanta, remote</p><p style="margin: 8px 0 0; max-width: 62ch">Surveys, interview guides and indicator tracking in sub-Saharan Africa. Resiliency and Changemaker Impact Awards, 2026.</p></div><p style="margin: 0; color: var(--soft)">Feb – Aug 2026</p></div>
 </div>
 </section>
-<section class="split line" style="padding-top: clamp(72px, 9cqw, 136px)">
+<section class="split line" style="padding-top: clamp(72px, 9vw, 136px); padding-top: clamp(72px, 9cqw, 136px)">
 <h2 class="say">Education</h2>
 <div class="stack">
 <div class="row"><div><h3>MSc, epidemiology and health statistics</h3><p style="margin: 4px 0 0; max-width: 62ch; color: var(--soft)">Guangxi Medical University, China. Chinese Government Scholarship.</p></div><p style="margin: 0; color: var(--soft)">2011 – 2014</p></div>
 <div class="row"><div><h3>Bachelor of public health</h3><p style="margin: 4px 0 0; max-width: 62ch; color: var(--soft)">Hanoi University of Public Health</p></div><p style="margin: 0; color: var(--soft)">2006 – 2010</p></div>
 </div>
 </section>
-<section class="split line" style="padding-top: clamp(72px, 9cqw, 136px)">
+<section class="split line" style="padding-top: clamp(72px, 9vw, 136px); padding-top: clamp(72px, 9cqw, 136px)">
 <h2 class="say">Publications</h2>
 <div class="stack">
 <div class="row"><div><h3><a href="https://doi.org/10.1136/bmjgh-2025-021083">Early Essential Newborn Care: a decade of scaling up across East Asia and the Pacific (2013–2023)</a></h3><p style="margin: 4px 0 0; max-width: 62ch; color: var(--soft)">Sobel HL, Murray JCS, Mannava P, Delgermaa V, Pham VH, et al. BMJ Global Health, 11(6), e021083.</p></div><p style="margin: 0; color: var(--soft)">2026</p></div>
@@ -66,13 +73,13 @@ a:focus-visible{outline:2px solid var(--live);outline-offset:4px}
 <div class="row"><div><h3>Health system transformation and innovation in Viet Nam: from coverage to effective care</h3><p style="margin: 4px 0 0; max-width: 62ch; color: var(--soft)">Pham VH. Springer book chapter, sole author.</p></div><p style="margin: 0; color: var(--soft)">In review</p></div>
 </div>
 </section>
-<section class="split line" style="padding-top: clamp(72px, 9cqw, 136px)">
+<section class="split line" style="padding-top: clamp(72px, 9vw, 136px); padding-top: clamp(72px, 9cqw, 136px)">
 <h2 class="say">Skills</h2>
 <div class="stack">
 <div class="two"><div><h3>Monitoring, evaluation and learning</h3><p style="margin: 4px 0 0; color: var(--soft)">Theory of change, indicators, baseline, process and endline monitoring, evaluation.</p></div><div><h3>Project management</h3><p style="margin: 4px 0 0; color: var(--soft)">Proposals, work plans, budgets, donor reports. WHO Project Management Framework training, 2022.</p></div><div><h3>Epidemiology and statistics</h3><p style="margin: 4px 0 0; color: var(--soft)">Survey weights and modelling in Stata, results by sex, age, region and wealth.</p></div><div><h3>Health systems and financing</h3><p style="margin: 4px 0 0; color: var(--soft)">Insurance, impoverishment, basic benefits package.</p></div><div><h3>Dashboards and pipelines</h3><p style="margin: 4px 0 0; color: var(--soft)">R, Quarto, JavaScript, Apps Script, Supabase.</p></div><div><h3>Design</h3><p style="margin: 4px 0 0; color: var(--soft)">Requirements, user testing and interfaces, including a newborn care tool for 7 countries.</p></div><div><h3>Training</h3><p style="margin: 4px 0 0; color: var(--soft)">45 trainers who taught 200+ health workers. 50+ provincial officers.</p></div><div><h3>AI, used responsibly</h3><p style="margin: 4px 0 0; color: var(--soft)">Agents work on dummy data only. I review every change.</p></div></div>
 </div>
 </section>
-<section class="split line" style="padding-top: clamp(72px, 9cqw, 136px)">
+<section class="split line" style="padding-top: clamp(72px, 9vw, 136px); padding-top: clamp(72px, 9cqw, 136px)">
 <h2 class="say">Tools and languages</h2>
 <div class="stack">
 <div class="two"><div><h3>Advanced</h3><p style="margin: 4px 0 0; color: var(--soft)">Tableau Desktop, Tableau Prep, Excel</p></div><div><h3>Analysis</h3><p style="margin: 4px 0 0; color: var(--soft)">R, Stata, SPSS, Python (working level), QGIS</p></div><div><h3>Data collection</h3><p style="margin: 4px 0 0; color: var(--soft)">KoboToolbox, REDCap, DHIS2, Microsoft Forms, Google Forms</p></div><div><h3>Data management</h3><p style="margin: 4px 0 0; color: var(--soft)">SQL, Tableau Prep</p></div><div><h3>Build</h3><p style="margin: 4px 0 0; color: var(--soft)">HTML, JavaScript, Claude Code, Codex</p></div><div><h3>Languages</h3><p style="margin: 4px 0 0; color: var(--soft)">Vietnamese (native), English (fluent), Chinese (basic)</p></div></div>

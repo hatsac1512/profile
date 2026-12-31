@@ -16,9 +16,9 @@
 <style>
 body{margin:0}
 a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}a:hover{color:inherit;text-decoration-thickness:2px}
-.say{margin:0 0 0 -.045em;padding:0;font:inherit;font-size:clamp(30px,2.64cqw,42px);line-height:1.22;letter-spacing:-.028em;text-wrap:balance}
-.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:3.34cqw}
-.step{align-items:center;padding-top:clamp(72px,8cqw,120px)}
+.say{margin:0 0 0 -.045em;padding:0;font:inherit;font-size:clamp(30px,2.64vw,42px);font-size:clamp(30px,2.64cqw,42px);line-height:1.22;letter-spacing:-.028em;text-wrap:balance}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:3.34vw;column-gap:3.34cqw}
+.step{align-items:center;padding-top:clamp(72px,8vw,120px);padding-top:clamp(72px,8cqw,120px)}
 .exits{justify-self:end}.exits a{font-size:16px;letter-spacing:0;margin-left:28px}
 .hand{animation:hand 180s linear infinite}@keyframes hand{to{transform:rotate(360deg)}}
 .back{position:sticky;bottom:24px;z-index:1;display:grid;place-items:center;width:88px;height:88px;margin:48px 0 0;border-radius:50%;background:var(--ink);color:var(--paper);text-decoration:none;box-shadow:0 0 0 6px var(--paper);transition:background-color .4s}.back:hover{background:var(--live);color:var(--paper)}
@@ -28,11 +28,17 @@ a:focus-visible{outline:2px solid var(--live);outline-offset:4px}
 .split{grid-template-columns:minmax(0,1fr);row-gap:32px}.exits{order:-1;justify-self:start}.exits a{margin:0 24px 0 0}
 }
 @media (prefers-reduced-motion:reduce){.hand{animation:none}}
+@supports not (container-type:inline-size){
+@media (max-width:860px){
+.back{width:72px;height:72px;margin-left:auto}
+.split{grid-template-columns:minmax(0,1fr);row-gap:32px}.exits{order:-1;justify-self:start}.exits a{margin:0 24px 0 0}
+}
+}
 </style>
 </head>
 <body>
 <div style="--paper: #E8EDEF; --ink: #000000; --soft: #4C5358; --live: #B3121D; container-type: inline-size; min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased">
-<main style="max-width: 1600px; margin: 0 auto; padding: clamp(24px, 3.05cqw, 44px) clamp(20px, 3.34cqw, 56px) clamp(48px, 6cqw, 88px); box-sizing: border-box">
+<main style="max-width: 1600px; margin: 0 auto; padding: clamp(24px, 3.05vw, 44px) clamp(20px, 3.34vw, 56px) clamp(48px, 6vw, 88px); padding: clamp(24px, 3.05cqw, 44px) clamp(20px, 3.34cqw, 56px) clamp(48px, 6cqw, 88px); box-sizing: border-box">
 <header class="split">
 <div><h1 class="say">How I build with AI.</h1>
 <p style="margin: 16px 0 0; max-width: 440px; color: var(--soft); text-wrap: pretty">Five steps. No personal or health data goes in at any of them.</p></div>
