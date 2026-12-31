@@ -19,7 +19,7 @@ a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-und
 .say{margin:0 0 0 -.045em;padding:0;font:inherit;font-size:clamp(30px,2.64cqw,42px);line-height:1.22;letter-spacing:-.028em;text-wrap:balance}
 .line{align-items:first baseline}.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:3.34cqw}
 .hero{grid-template-areas:"say disc" "list disc";grid-template-rows:auto 1fr;row-gap:40px}
-.field{padding-top:56px}.exits{grid-area:disc;justify-self:end;align-self:start}.exits a{font-size:16px;letter-spacing:0;margin-left:28px}
+.field{padding-top:56px}.exits{grid-area:disc;justify-self:end;align-self:start;position:relative;z-index:2}.exits a{font-size:16px;letter-spacing:0;margin-left:28px}
 .pick:not([aria-pressed="true"]):hover{color:var(--ink)!important}.pick i{display:inline-block;width:.24em;height:.24em;margin-left:.22em;border-radius:50%;background:var(--live);vertical-align:.42em;transform:scale(0);transition:transform .3s}.pick:hover i,.pick:focus-visible i{transform:scale(.6)}.pick[aria-pressed="true"] i{transform:none}.pick{display:block;border:0;background:none;text-align:left;cursor:pointer;transition:color .3s}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 24px}
 .five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:48px 3.34cqw;margin-top:56px}.five>div{display:grid;gap:24px;align-content:start}.five svg{max-width:220px}
