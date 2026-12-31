@@ -250,11 +250,12 @@ class Component extends Page {
   setSeats = (el) => { this.seatsEl = el; };
   setWords = (el) => { this.words = el; };
   setPen = (el) => { this.pen = el; };
-  // The dot nearest to the pointer, if the pointer is on one.
+  // The dot meant by the pointer: a note when it is right on one, otherwise the nearest empty dot. Nowhere in the circle is dead.
   nearest(e) {
     const r = this.field0.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 1000 - 500, y = (e.clientY - r.top) / r.width * 1000 - 500;
-    let b = -1, best = 32 * 32;
-    this.seats.forEach((p, j) => { const q = (p[0] - x) ** 2 + (p[1] - y) ** 2; if (q < best) { best = q; b = j; } });
+    let b = -1, best = 1e9;
+    if (Math.hypot(x, y) > 530) return -1;
+    this.seats.forEach((p, j) => { const q = (p[0] - x) ** 2 + (p[1] - y) ** 2; if (q < best && (q < 900 || this.held(j) < 0)) { best = q; b = j; } });
     return b;
   }
   held(j) { return this.state.notes.findIndex((n) => n.seat === j); }
