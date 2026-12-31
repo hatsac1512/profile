@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I build with AI, Pham Van Hien</title>
+<meta name="description" content="Five steps for building with AI: choose, build, test, hand over, keep it right.">
+<meta property="og:title" content="How I build with AI, Pham Van Hien">
+<meta property="og:description" content="Five steps for building with AI: choose, build, test, hand over, keep it right.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#E8EDEF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23B3121D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}a:hover{color:inherit;text-decoration-thickness:2px}
+.say{margin:0 0 0 -.045em;padding:0;font:inherit;font-size:clamp(30px,2.64cqw,42px);line-height:1.22;letter-spacing:-.028em;text-wrap:balance}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:3.34cqw}
+.step{align-items:center;padding-top:clamp(72px,8cqw,120px)}
+.exits{justify-self:end}.exits a{font-size:16px;letter-spacing:0;margin-left:28px}
+.hand{animation:hand 180s linear infinite}@keyframes hand{to{transform:rotate(360deg)}}
+.back{position:sticky;bottom:24px;z-index:1;display:grid;place-items:center;width:88px;height:88px;margin:48px 0 0;border-radius:50%;background:var(--ink);color:var(--paper);text-decoration:none;box-shadow:0 0 0 6px var(--paper);transition:background-color .4s}.back:hover{background:var(--live);color:var(--paper)}
+a:focus-visible{outline:2px solid var(--live);outline-offset:4px}
+@container (max-width:860px){
+.back{width:72px;height:72px;margin-left:auto}
+.split{grid-template-columns:minmax(0,1fr);row-gap:32px}.exits{order:-1;justify-self:start}.exits a{margin:0 24px 0 0}
+}
+@media (prefers-reduced-motion:reduce){.hand{animation:none}}
+</style>
+</head>
+<body>
+<div style="--paper: #E8EDEF; --ink: #000000; --soft: #4C5358; --live: #B3121D; container-type: inline-size; min-height: 100vh; background: var(--paper); color: var(--ink); font-family: 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased">
+<main style="max-width: 1600px; margin: 0 auto; padding: clamp(24px, 3.05cqw, 44px) clamp(20px, 3.34cqw, 56px) clamp(48px, 6cqw, 88px); box-sizing: border-box">
+<header class="split">
+<div><h1 class="say">How I build with AI.</h1>
+<p style="margin: 16px 0 0; max-width: 440px; color: var(--soft); text-wrap: pretty">Five steps. No personal or health data goes in at any of them.</p></div>
+<nav class="say exits" aria-label="Links"><a href="index.html">Profile</a><a href="cv.html">Detailed CV</a></nav>
+</header>
+<ol style="margin: 0; padding: 0; list-style: none">
+<li class="split step"><div><h2 class="say">Choose</h2><p style="margin: 8px 0 0; max-width: 340px; color: var(--soft); text-wrap: pretty">Claude Code or Codex, whichever fits the job. The decision stays with me.</p></div>
+<svg viewBox="-500 -500 1000 1000" role="img" aria-label="Two large dots, Claude Code and Codex, and a red dot, me" text-anchor="middle" font-size="50" letter-spacing="-1" fill="none" style="display: block; width: min(100%, 560px); height: auto; margin: 0 auto; overflow: visible"><circle cx="-177" cy="-177" r="250" fill="var(--ink)"></circle><circle cx="177" cy="177" r="250" fill="var(--ink)"></circle><circle cx="270" cy="-270" r="112" fill="var(--live)"></circle><text x="-177" y="-160" fill="var(--paper)">Claude Code</text><text x="177" y="194" fill="var(--paper)">Codex</text><text x="270" y="-253" fill="var(--paper)">Me</text></svg></li>
+<li class="split step"><div><h2 class="say">Build</h2><p style="margin: 8px 0 0; max-width: 340px; color: var(--soft); text-wrap: pretty">Rules in .md files. The project as context. Lessons kept as memory.</p></div>
+<svg viewBox="-500 -500 1000 1000" role="img" aria-label="Rules in the centre, context around them, memory around both" text-anchor="middle" font-size="50" letter-spacing="-1" fill="none" style="display: block; width: min(100%, 560px); height: auto; margin: 0 auto; overflow: visible"><circle cx="0" cy="0" r="498" fill="var(--ink)"></circle><circle cx="0" cy="0" r="345" fill="var(--paper)"></circle><circle cx="0" cy="0" r="185" fill="var(--live)"></circle><text x="0" y="-405" fill="var(--paper)">Memory</text><text x="0" y="-248" fill="var(--ink)">Context</text><text x="0" y="16" fill="var(--paper)">Rules .md</text></svg></li>
+<li class="split step"><div><h2 class="say">Test</h2><p style="margin: 8px 0 0; max-width: 340px; color: var(--soft); text-wrap: pretty">Dummy data first, then a small pilot. Red is what the pilot catches.</p></div>
+<svg viewBox="-500 -500 1000 1000" role="img" aria-label="A pilot of 19 dots inside 91, three of them red" text-anchor="middle" font-size="50" letter-spacing="-1" fill="none" style="display: block; width: min(100%, 560px); height: auto; margin: 0 auto; overflow: visible"><path d="M0 -0h.01M0 -91h.01M79 -46h.01M79 45h.01M0 91h.01M-79 46h.01M-79 -46h.01M0 -182h.01M91 -158h.01M158 -91h.01M182 0h.01M158 91h.01M91 158h.01M0 182h.01M-91 158h.01M-158 91h.01M-182 0h.01M-158 -91h.01M-91 -158h.01M0 -273h.01M93 -257h.01M175 -209h.01M236 -136h.01M269 -47h.01M269 47h.01M236 136h.01M175 209h.01M93 257h.01M0 273h.01M-93 257h.01M-175 209h.01M-236 137h.01M-269 47h.01M-269 -47h.01M-236 -136h.01M-175 -209h.01M-93 -257h.01M0 -364h.01M94 -352h.01M182 -315h.01M257 -257h.01M315 -182h.01M352 -94h.01M364 0h.01M352 94h.01M315 182h.01M257 257h.01M182 315h.01M94 352h.01M0 364h.01M-94 352h.01M-182 315h.01M-257 257h.01M-315 182h.01M-352 94h.01M-364 0h.01M-352 -94h.01M-315 -182h.01M-257 -257h.01M-182 -315h.01M-94 -352h.01M0 -455h.01M95 -445h.01M185 -416h.01M267 -368h.01M338 -304h.01M394 -228h.01M433 -141h.01M453 -48h.01M453 48h.01M433 141h.01M394 227h.01M338 304h.01M267 368h.01M185 416h.01M95 445h.01M0 455h.01M-95 445h.01M-185 416h.01M-267 368h.01M-338 304h.01M-394 228h.01M-433 141h.01M-453 48h.01M-453 -48h.01M-433 -141h.01M-394 -228h.01M-338 -304h.01M-267 -368h.01M-185 -416h.01M-95 -445h.01" stroke="var(--ink)" stroke-width="66" stroke-linecap="round"></path><path d="M0 -273h.01M93 -257h.01M175 -209h.01M236 -136h.01M269 -47h.01M269 47h.01M236 136h.01M175 209h.01M93 257h.01M0 273h.01M-93 257h.01M-175 209h.01M-236 137h.01M-269 47h.01M-269 -47h.01M-236 -136h.01M-175 -209h.01M-93 -257h.01M0 -364h.01M94 -352h.01M182 -315h.01M257 -257h.01M315 -182h.01M352 -94h.01M364 0h.01M352 94h.01M315 182h.01M257 257h.01M182 315h.01M94 352h.01M0 364h.01M-94 352h.01M-182 315h.01M-257 257h.01M-315 182h.01M-352 94h.01M-364 0h.01M-352 -94h.01M-315 -182h.01M-257 -257h.01M-182 -315h.01M-94 -352h.01M0 -455h.01M95 -445h.01M185 -416h.01M267 -368h.01M338 -304h.01M394 -228h.01M433 -141h.01M453 -48h.01M453 48h.01M433 141h.01M394 227h.01M338 304h.01M267 368h.01M185 416h.01M95 445h.01M0 455h.01M-95 445h.01M-185 416h.01M-267 368h.01M-338 304h.01M-394 228h.01M-433 141h.01M-453 48h.01M-453 -48h.01M-433 -141h.01M-394 -228h.01M-338 -304h.01M-267 -368h.01M-185 -416h.01M-95 -445h.01" stroke="var(--paper)" stroke-width="60" stroke-linecap="round"></path><path d="M79 45h.01M158 -91h.01M-182 0h.01" stroke="var(--live)" stroke-width="66" stroke-linecap="round"></path></svg></li>
+<li class="split step"><div><h2 class="say">Hand over</h2><p style="margin: 8px 0 0; max-width: 340px; color: var(--soft); text-wrap: pretty">A short guide, a training, then the team runs it.</p></div>
+<svg viewBox="-500 -500 1000 1000" role="img" aria-label="Three circles: I do, we do, you do. The red grows from none to all" text-anchor="middle" font-size="50" letter-spacing="-1" fill="none" style="display: block; width: min(100%, 560px); height: auto; margin: 0 auto; overflow: visible"><circle cx="-235" cy="-235" r="164.5" fill="none" stroke="var(--ink)" stroke-width="3"></circle><circle cx="0" cy="0" r="164.5" fill="none" stroke="var(--ink)" stroke-width="3"></circle><path d="M-166 0A166 166 0 0 0 166 0Z" fill="var(--live)"></path><circle cx="235" cy="235" r="166" fill="var(--live)"></circle><text x="-235" y="-219" fill="var(--ink)">I do</text><text x="0" y="-42" fill="var(--ink)">We do</text><text x="235" y="251" fill="var(--paper)">You do</text></svg></li>
+<li class="split step"><div><h2 class="say">Keep it right</h2><p style="margin: 8px 0 0; max-width: 340px; color: var(--soft); text-wrap: pretty">I follow up in use, fix, and adapt when the context changes.</p></div>
+<svg viewBox="-500 -500 1000 1000" role="img" aria-label="A slow clock: use, listen, adjust, check" text-anchor="middle" font-size="50" letter-spacing="-1" fill="none" style="display: block; width: min(100%, 560px); height: auto; margin: 0 auto; overflow: visible"><path d="M460 0h.01M457 48h.01M450 96h.01M437 142h.01M420 187h.01M398 230h.01M372 270h.01M342 308h.01M308 342h.01M270 372h.01M230 398h.01M187 420h.01M142 437h.01M96 450h.01M48 457h.01M0 460h.01M-48 457h.01M-96 450h.01M-142 437h.01M-187 420h.01M-230 398h.01M-270 372h.01M-308 342h.01M-342 308h.01M-372 270h.01M-398 230h.01M-420 187h.01M-437 142h.01M-450 96h.01M-457 48h.01M-460 0h.01M-457 -48h.01M-450 -96h.01M-437 -142h.01M-420 -187h.01M-398 -230h.01M-372 -270h.01M-342 -308h.01M-308 -342h.01M-270 -372h.01M-230 -398h.01M-187 -420h.01M-142 -437h.01M-96 -450h.01M-48 -457h.01M-0 -460h.01M48 -457h.01M96 -450h.01M142 -437h.01M187 -420h.01M230 -398h.01M270 -372h.01M308 -342h.01M342 -308h.01M372 -270h.01M398 -230h.01M420 -187h.01M437 -142h.01M450 -96h.01M457 -48h.01" stroke="var(--ink)" stroke-width="22" stroke-linecap="round"></path><g class="hand"><circle cx="0" cy="-460" r="40" fill="var(--live)"></circle></g><text x="0" y="-290" fill="var(--ink)">Use</text><text x="290" y="16" fill="var(--ink)">Listen</text><text x="0" y="322" fill="var(--ink)">Adjust</text><text x="-290" y="16" fill="var(--ink)">Check</text></svg></li>
+</ol>
+<a class="back" href="index.html" aria-label="Back to profile">Back</a>
+</main>
+</div>
+<script>
+// Back returns to the same place on the profile when the visitor came from there.
+document.querySelector('.back').addEventListener('click', (e) => {
+  if (document.referrer.split(/[?#]/)[0].replace(/index\.html$/, '') === new URL('index.html', location.href).href.replace(/index\.html$/, '') && history.length > 1) { e.preventDefault(); history.back(); }
+});
+</script>
+</body>
+</html>
