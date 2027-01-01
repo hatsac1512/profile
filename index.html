@@ -26,6 +26,7 @@ a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-und
 .grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow .9s cubic-bezier(.22,1,.36,1) backwards}@keyframes grow{from{transform:scale(0)}}.tag{animation:in .5s ease-out backwards}.sub{font-size:32px}@media (hover:hover){.ring:hover text{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}}
 .arrive{animation:arrive .7s cubic-bezier(.22,1,.36,1)}@keyframes arrive{from{opacity:0;transform:scale(.86)}}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 24px}
+.gain{display:grid;gap:36px}.gain>div{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:28px}.gain i{justify-self:center;align-self:start;margin-top:calc(clamp(30px,2.64vw,42px)*.61);margin-top:calc(clamp(30px,2.64cqw,42px)*.61);transform:translateY(-50%);border-radius:50%;background:var(--ink)}.gain>div:last-child i{background:var(--live)}
 .five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:48px 3.34vw;gap:48px 3.34cqw;margin-top:56px}.five>div{display:grid;gap:24px;align-content:start}.five svg{max-width:220px}
 .book{grid-template-areas:"say dots" "form dots";grid-template-rows:auto 1fr;row-gap:32px}.mine{transition:transform .5s cubic-bezier(.3,0,.1,1)}
 .rings{box-shadow:0 0 0 30px var(--paper),0 0 0 31px var(--ink),0 0 0 60px var(--paper),0 0 0 61px var(--ink)}
@@ -43,6 +44,7 @@ b{font-weight:400;transition:color .3s}
 button:focus-visible,a:focus-visible{outline:2px solid var(--live);outline-offset:4px}
 @container (max-width:1400px){.cap{min-height:48px;margin-top:-32px}}
 @container (max-width:860px){
+.gain>div{grid-template-columns:44px minmax(0,1fr);column-gap:16px}.gain .say{font-size:min(30px,6.3vw);font-size:min(30px,6.3cqw)}.gain i{margin-top:min(18px,3.84vw);margin-top:min(18px,3.84cqw)}
 h1.say{font-size:min(30px,calc((100vw - 40px)/13.2));font-size:min(30px,calc((100cqw - 40px)/13.2))}.tell{min-height:166px}.tell .say{font-size:min(30px,7.4vw);font-size:min(30px,7.4cqw)}.sub{font-size:34px}.hero{grid-template-areas:'exits' 'say' 'disc' 'list' 'cap'!important;row-gap:28px!important}.field{display:contents}.field>button{grid-area:disc}.list{display:flex;flex-direction:column-reverse}.tell{justify-content:flex-start!important}.cap{grid-area:cap;text-align:left;margin-top:-12px;min-height:48px;text-wrap:balance}.scale{gap:0;justify-content:space-between;margin:-8px -6px 16px}.stop{font-size:min(15px,3.35vw);font-size:min(15px,3.35cqw);padding:6px 3px;min-width:36px}
 .papers th,.papers td{padding-right:12px!important}.papers tr:first-child th{width:47%!important}.papers tr:first-child td{width:31%!important}
 .split{grid-template-columns:minmax(0,1fr);row-gap:32px}
@@ -57,6 +59,7 @@ h1.say{font-size:min(30px,calc((100vw - 40px)/13.2));font-size:min(30px,calc((10
 @supports not (container-type:inline-size){
 @media (max-width:1400px){.cap{min-height:48px;margin-top:-32px}}
 @media (max-width:860px){
+.gain>div{grid-template-columns:44px minmax(0,1fr);column-gap:16px}.gain .say{font-size:min(30px,6.3vw);font-size:min(30px,6.3cqw)}.gain i{margin-top:min(18px,3.84vw);margin-top:min(18px,3.84cqw)}
 h1.say{font-size:min(30px,calc((100vw - 40px)/13.2));font-size:min(30px,calc((100cqw - 40px)/13.2))}.tell{min-height:166px}.tell .say{font-size:min(30px,7.4vw);font-size:min(30px,7.4cqw)}.sub{font-size:34px}.hero{grid-template-areas:'exits' 'say' 'disc' 'list' 'cap'!important;row-gap:28px!important}.field{display:contents}.field>button{grid-area:disc}.list{display:flex;flex-direction:column-reverse}.tell{justify-content:flex-start!important}.cap{grid-area:cap;text-align:left;margin-top:-12px;min-height:48px;text-wrap:balance}.scale{gap:0;justify-content:space-between;margin:-8px -6px 16px}.stop{font-size:min(15px,3.35vw);font-size:min(15px,3.35cqw);padding:6px 3px;min-width:36px}
 .papers th,.papers td{padding-right:12px!important}.papers tr:first-child th{width:47%!important}.papers tr:first-child td{width:31%!important}
 .split{grid-template-columns:minmax(0,1fr);row-gap:32px}
@@ -104,6 +107,16 @@ h1.say{font-size:min(30px,calc((100vw - 40px)/13.2));font-size:min(30px,calc((10
 <button type="button" class="stop" aria-pressed="false" data-on="click:hold2 mouseenter:aim2 mousemove:aim2 mouseleave:leave focus:stop" data-set="[[&quot;aria-pressed&quot;,&quot;{on2}&quot;]]"><i aria-hidden="true" style="width: 44px; height: 44px"></i><span>25 countries</span></button>
 <button type="button" class="stop" aria-pressed="false" data-on="click:hold4 mouseenter:aim4 mousemove:aim4 mouseleave:leave focus:stop" data-set="[[&quot;aria-pressed&quot;,&quot;{on4}&quot;]]"><svg aria-hidden="true" width="40" height="40" viewBox="-500 -500 1000 1000"><circle r="150"></circle><circle cx="0" cy="-338" r="150"></circle><circle cx="293" cy="-169" r="150"></circle><circle cx="293" cy="169" r="150"></circle><circle cx="0" cy="338" r="150"></circle><circle cx="-293" cy="169" r="150"></circle><circle cx="-293" cy="-169" r="150"></circle></svg><span>Skills</span></button>
 </div>
+</div>
+</section>
+
+<section class="split" style="padding-top: clamp(96px, 13vw, 200px); padding-top: clamp(96px, 13cqw, 200px)">
+<h2 class="say">What changed.</h2>
+<div class="gain">
+<div><i aria-hidden="true" style="width: 14px; height: 14px"></i><div><h3 class="say">Better care for mothers and newborns.</h3><p style="margin: 6px 0 0; max-width: 520px; color: var(--soft); text-wrap: pretty">Health facilities in 4 provinces, early newborn care most of all. New clinical guidance on NCD screening, mother-to-child infections and caesarean births.</p></div></div>
+<div><i aria-hidden="true" style="width: 24px; height: 24px"></i><div><h3 class="say">Evidence for Ministry leaders’ decisions.</h3><p style="margin: 6px 0 0; max-width: 520px; color: var(--soft); text-wrap: pretty">Viet Nam. Six years of policy research and advice.</p></div></div>
+<div><i aria-hidden="true" style="width: 36px; height: 36px"></i><div><h3 class="say">Newborn care progress, on record.</h3><p style="margin: 6px 0 0; max-width: 520px; color: var(--soft); text-wrap: pretty">7 countries. Reviewed by facility, published by WHO.</p></div></div>
+<div><i aria-hidden="true" style="width: 52px; height: 52px"></i><div><h3 class="say">Every country sees where it stands.</h3><p style="margin: 6px 0 0; max-width: 520px; color: var(--soft); text-wrap: pretty">25 countries and areas. A public dashboard on the WHO website.</p></div></div>
 </div>
 </section>
 
@@ -158,7 +171,7 @@ h1.say{font-size:min(30px,calc((100vw - 40px)/13.2));font-size:min(30px,calc((10
 </section>
 
 <section class="split line" style="padding-top: clamp(96px, 13vw, 200px); padding-top: clamp(96px, 13cqw, 200px)">
-<h2 class="say" style="max-width: 9em">Four publications, one more in review.</h2>
+<h2 class="say" style="max-width: 9.5em">Three papers, one WHO report, one chapter in review.</h2>
 <table class="papers" style="width: 100%; border-collapse: separate; border-spacing: 0; text-align: left">
 <tbody>
 <tr><th scope="row" style="width: 51.6%; padding: 0 20px 20px 0; font-weight: 400; vertical-align: top"><a href="https://doi.org/10.1136/bmjgh-2025-021083">A decade of newborn care</a></th><td style="width: 25.8%; padding: 0 20px 20px 0; vertical-align: top; color: var(--soft)">BMJ Global Health</td><td style="width: 22.6%; padding: 0 0 20px; vertical-align: top; color: var(--soft)">2026</td></tr>
@@ -199,7 +212,7 @@ h1.say{font-size:min(30px,calc((100vw - 40px)/13.2));font-size:min(30px,calc((10
 <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 32px">
 <div><h2 class="say" style="max-width: 11.8em">Based in Hanoi. Available now, remote or relocation.</h2>
 <p style="margin: 16px 0 0; color: var(--soft)">Vietnamese, English, basic Chinese.</p></div>
-<p class="say"><a class="quiet" href="mailto:hatsac1512@gmail.com" style="font-size: min(1em, 7.9vw); font-size: min(1em, 7.9cqw)">hatsac1512@gmail.com</a><br><a class="quiet" href="https://www.linkedin.com/in/pham-van-hien-86892aa0">LinkedIn</a></p>
+<p class="say"><a class="quiet" href="mailto:hatsac1512@gmail.com" style="font-size: min(1em, 7.9vw); font-size: min(1em, 7.9cqw)">hatsac1512@gmail.com</a><br><a class="quiet" href="https://www.linkedin.com/in/pham-van-hien-86892aa0">LinkedIn</a><br><a class="quiet" href="mailto:hatsac1512@gmail.com?subject=Reference%20request%20for%20Pham%20Van%20Hien&amp;body=Name%3A%0D%0AOrganisation%3A%0D%0APosition%20you%20are%20hiring%20for%3A%0D%0A">Request references</a></p>
 </div>
 <a class="one" href="cv.html" style="justify-self: center; display: grid; place-items: center; width: min(100%, max(min(480px, 100vh - 24px), 100vh - 144px)); aspect-ratio: 1 / 1; border-radius: 50%; background-color: var(--ink); color: var(--paper)"><span class="say" style="max-width: 7em; text-align: center">Click to see detailed CV</span></a>
 </section>
